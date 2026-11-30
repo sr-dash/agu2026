@@ -143,11 +143,21 @@
 }
 .agu-social a:hover { border-color: var(--neg); color: var(--neg); }
 .agu-btn svg { width: 18px; height: 18px; fill: currentColor; margin-right: .5rem; flex: none; }
-.agu-cardqr { margin: 0; text-align: center; color: var(--muted); font-size: .95rem; }
-.agu-cardqr img { display: block; width: 168px; height: 168px; margin: 0 auto .4rem; border-radius: 8px; border: 1px solid var(--rule); background: #fff; }
+.agu-cardqr { width: 224px; text-align: center; color: var(--muted); font-size: .95rem; }
+.agu-cardqr figure { margin: 0; }
+.agu-cardqr img { display: block; width: 200px; height: 200px; margin: .6rem auto .3rem; border-radius: 10px; border: 1px solid var(--rule); background: #fff; }
+.agu-qrtabs { display: flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; }
+.agu-qrtabs button {
+  flex: 1; min-height: 34px; border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+  font: 600 .9rem/1 var(--font-sans); cursor: pointer;
+}
+.agu-qrtabs button[aria-selected="true"] { background: var(--neg); color: var(--on-neg, #fff); }
+.agu-qrtabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.agu-qrdl { margin: .5rem 0 0; line-height: 1.7; font-size: .92rem; }
+.agu-qrdl a { color: var(--neg); }
 @media (max-width: 720px) {
   .agu-card { grid-template-columns: auto minmax(0, 1fr); }
-  .agu-cardqr { grid-column: 1 / -1; }
+  .agu-cardqr { grid-column: 1 / -1; justify-self: center; }
 }
 @media (max-width: 560px) {
   .agu-card { grid-template-columns: 1fr; }
@@ -271,11 +281,45 @@
       </ul>
       <a class="agu-btn agu-btn-primary" href="contact.vcf" download="Soumyaranjan-Dash.vcf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm.5 1.5v9h11v-9h-11ZM6 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6 5Zm-2.6 6c.4-1.3 1.4-2 2.6-2s2.2.7 2.6 2H3.4ZM10 6h3v1h-3V6Zm0 2h3v1h-3V8Z"/></svg>Save contact</a>
     </div>
-    <figure class="agu-cardqr">
-      <img src="qr-contact.png" width="168" height="168" loading="lazy" alt="QR code that adds Soumyaranjan Dash to your contacts">
-      <figcaption>Scan to save the contact</figcaption>
-    </figure>
+    <div class="agu-cardqr">
+      <div class="agu-qrtabs" role="tablist" aria-label="QR code style">
+        <button type="button" role="tab" id="qrtab-photo" aria-controls="qrpanel" aria-selected="true" data-style="photo">Photo</button>
+        <button type="button" role="tab" id="qrtab-logo" aria-controls="qrpanel" aria-selected="false" tabindex="-1" data-style="logo">Logo</button>
+        <button type="button" role="tab" id="qrtab-classic" aria-controls="qrpanel" aria-selected="false" tabindex="-1" data-style="classic">Classic</button>
+      </div>
+      <figure id="qrpanel" role="tabpanel" aria-labelledby="qrtab-photo">
+        <img id="qrimg" src="qr-contact-photo.png" width="200" height="200" loading="lazy" alt="QR code that opens Soumyaranjan Dash's contact card">
+        <figcaption>Scan to save the contact</figcaption>
+      </figure>
+      <p class="agu-qrdl">
+        <a href="contact.vcf" download="Soumyaranjan-Dash.vcf">Download vCard (.vcf)</a><br>
+        <a id="qrdl" href="qr-contact-photo.png" download="Soumyaranjan-Dash-QR-photo.png">Download QR image (.png)</a>
+      </p>
+    </div>
   </section>
+  <script>
+    // Three QR styles for the same link; the download link follows the chosen style
+    (() => {
+      const tabs = [...document.querySelectorAll('.agu-qrtabs [role="tab"]')];
+      const img = document.getElementById('qrimg'), dl = document.getElementById('qrdl'), panel = document.getElementById('qrpanel');
+      const pick = (t, focus) => {
+        tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+        const s = t.dataset.style;
+        img.src = `qr-contact-${s}.png`;
+        dl.href = img.src;
+        dl.setAttribute('download', `Soumyaranjan-Dash-QR-${s}.png`);
+        panel.setAttribute('aria-labelledby', t.id);
+        if (focus) t.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => pick(t));
+        t.addEventListener('keydown', (e) => {
+          const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); }
+        });
+      });
+    })();
+  </script>
 
   <section class="agu-contact" aria-labelledby="contact-title">
     <div>
