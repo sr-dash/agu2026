@@ -14,14 +14,15 @@ Live at **https://sr-dash.github.io/agu2026/**. This repository is temporary and
 - `contact.vcf`: the contact card (name, NSO, email, website and profiles, with photo; no phone number).
 - `qr-contact-photo.png`, `qr-contact-logo.png`, `qr-contact-classic.png`: three styles of QR code for the link to `contact.vcf` (photo or logo in the middle, or plain); scanning one offers to add the contact.
 - `media/portrait.jpg`: the photo on the contact card.
-- `card.pdf`: a US Letter sheet of ten business cards with cut marks, one 3.5 × 2 in card, and a 4 × 3 in badge insert.
-- `src/`: the sources of `card.pdf` and `og.png`, and `make_contact.py`, which writes the contact card and its QR code.
+- `card.pdf`: business cards on US Letter, ten fronts (the tools and the page QR code) and ten matching backs (the contact QR code, email, talk and poster, and a clickable "say hi" email link); print double-sided, flipping on the long edge. Then one card front and back, and a 4 × 3 in badge insert with both QR codes.
+- `src/`: `make_card.py` (writes `card.html`, the source of `card.pdf`), `og.html` for `og.png`, and `make_contact.py`, which writes the contact card and its QR code.
 
 ## Rebuilding
 
 ```bash
 CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$CH" --headless=new --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=card.pdf "file://$PWD/src/card.html"
+python3 src/make_card.py
+"$CH" --headless=new --no-pdf-header-footer --virtual-time-budget=5000 --allow-file-access-from-files --print-to-pdf=card.pdf "file://$PWD/src/card.html"
 "$CH" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --allow-file-access-from-files --screenshot=media/og.png "file://$PWD/src/og.html"
 ```
 
