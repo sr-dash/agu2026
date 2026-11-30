@@ -118,6 +118,13 @@
 }
 .agu-contact > div { flex: 1 1 22rem; }
 .agu-contact p { margin: 0 0 .6rem; }
+.agu-sched { margin: .2rem 0 1rem; padding: 0; list-style: none; }
+.agu-sched li { margin: 0 0 .9rem; padding-left: .9rem; border-left: 3px solid var(--rule); }
+.agu-sched .when { display: block; font-weight: 650; color: var(--ink); }
+.agu-sched .what { display: block; }
+.agu-sched .where { display: block; color: var(--muted); }
+.agu-when { margin: -.2rem 0 1.2rem; color: var(--muted); }
+.agu-when a { color: var(--ink); }
 .agu-qr { width: 160px; height: 160px; border-radius: 4px; background: #fff; padding: 6px; }
 
 @media (max-width: 820px) {
@@ -145,6 +152,7 @@
   <header class="agu-hero">
     <p class="agu-where">AGU26 · San Francisco</p>
     <h1>HelioFleet and HelioField</h1>
+    <p class="agu-when">Talk Thu 10 Dec, 16:30 · Poster Fri 11 Dec, 08:30–12:00 · <a href="#sessions">where to find me</a></p>
     <p class="agu-lede">Two open web tools for heliophysics: where the fleet is and when it lines up, and where each spacecraft connects magnetically to the Sun. Here they are in three one-minute stories. If one of them touches your work, I would like to talk.</p>
     <p class="agu-meet">
       <a class="agu-btn agu-btn-primary" href="mailto:sdash@nso.edu?subject=Meeting%20at%20AGU26%3A%20HelioFleet%20and%20HelioField">Book 15 minutes at AGU</a>
@@ -220,7 +228,19 @@
   <section class="agu-contact" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title">Find me at AGU26</h2>
-      <p>Soumyaranjan Dash, National Solar Observatory. Write to <a href="mailto:sdash@nso.edu?subject=AGU26%3A%20HelioFleet%20and%20HelioField">sdash@nso.edu</a> to set a time, or catch me at the solar and heliospheric sessions.</p>
+      <p>Soumyaranjan Dash, National Solar Observatory. Write to <a href="mailto:sdash@nso.edu?subject=AGU26%3A%20HelioFleet%20and%20HelioField">sdash@nso.edu</a> to set a time, or catch me at my talk and poster on coronal magnetometry with DKIST:</p>
+      <ul class="agu-sched" id="sessions">
+        <li>
+          <span class="when">Talk · Thursday 10 December, 16:30–16:40 PT</span>
+          <span class="what">SH44A-02: <em>Beyond the Line of Sight: Interpreting DKIST Coronal Polarimetry with Models and Multiple Viewpoints</em> (Dash &amp; Schad)</span>
+          <span class="where">Moscone South, Room 211 · session SH44A, Advances in Coronal Magnetometry I (16:15–17:45)</span>
+        </li>
+        <li>
+          <span class="when">Poster · Friday 11 December, 08:30–12:00 PT</span>
+          <span class="what">SH51D-2454: <em>When Stokes Signals Trace Different Coronal Structures: Evidence from DKIST and Implications for Magnetometry</em> (Schad &amp; Dash)</span>
+          <span class="where">Moscone South Poster Hall (Hall ABC) · session SH51D, Advances in Coronal Magnetometry II</span>
+        </li>
+      </ul>
       <p><a href="card.pdf">Printable card (PDF)</a> · <a href="qr.svg">QR code (SVG)</a></p>
     </div>
     <img class="agu-qr" src="qr.svg" width="160" height="160" alt="QR code for this page: sr-dash.github.io/agu2026">
