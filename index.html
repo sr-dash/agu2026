@@ -49,7 +49,7 @@
     "name": "HelioFleet and HelioField at AGU26",
     "url": "https://sr-dash.github.io/agu2026/",
     "description": "Three one-minute demos of HelioFleet and HelioField: spacecraft alignments, magnetic connectivity and coordinated solar observations.",
-    "author": {"@type": "Person", "name": "Soumyaranjan Dash", "url": "https://sr-dash.github.io/", "affiliation": {"@type": "Organization", "name": "National Solar Observatory"}},
+    "author": {"@type": "Person", "name": "Soumyaranjan Dash", "url": "https://sr-dash.github.io/", "email": "mailto:sdash@nso.edu", "jobTitle": "Brinson Postdoctoral Fellow", "image": "https://sr-dash.github.io/agu2026/media/portrait.jpg", "affiliation": {"@type": "Organization", "name": "National Solar Observatory", "url": "https://nso.edu"}, "sameAs": ["https://www.linkedin.com/in/soumya-theory", "https://x.com/soumyatheory", "https://github.com/sr-dash", "https://orcid.org/0000-0003-0103-6569", "https://scholar.google.com/citations?user=_agi4pMAAAAJ"]},
     "about": [
       {"@type": "SoftwareApplication", "name": "HelioFleet", "url": "https://sr-dash.github.io/heliofleet/", "applicationCategory": "Science"},
       {"@type": "SoftwareApplication", "name": "HelioField", "url": "https://sr-dash.github.io/heliofield/", "applicationCategory": "Science"}
@@ -125,6 +125,34 @@
 .agu-sched .where { display: block; color: var(--muted); }
 .agu-when { margin: -.2rem 0 1.2rem; color: var(--muted); }
 .agu-when a { color: var(--ink); }
+.agu-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 2rem); align-items: center;
+  margin-bottom: clamp(2rem, 5vw, 3rem); padding: clamp(1.2rem, 3vw, 1.8rem);
+  border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--neg) 4%, var(--bg));
+}
+.agu-card h2 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 650; grid-column: 1 / -1; }
+.agu-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--rule); }
+.agu-id { min-width: 0; }
+.agu-id .agu-name { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+.agu-id .agu-role { margin: .1rem 0 .6rem; color: var(--muted); }
+.agu-id .agu-mail { display: inline-block; margin-bottom: .8rem; font-weight: 600; color: var(--neg); }
+.agu-social { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.agu-social a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .35rem .85rem;
+  border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; font: 500 .98rem/1.2 var(--font-sans);
+}
+.agu-social a:hover { border-color: var(--neg); color: var(--neg); }
+.agu-btn svg { width: 18px; height: 18px; fill: currentColor; margin-right: .5rem; flex: none; }
+.agu-cardqr { margin: 0; text-align: center; color: var(--muted); font-size: .95rem; }
+.agu-cardqr img { display: block; width: 168px; height: 168px; margin: 0 auto .4rem; border-radius: 8px; border: 1px solid var(--rule); background: #fff; }
+@media (max-width: 720px) {
+  .agu-card { grid-template-columns: auto minmax(0, 1fr); }
+  .agu-cardqr { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .agu-card { grid-template-columns: 1fr; }
+  .agu-photo { width: 96px; height: 96px; }
+}
 .agu-qr { width: 160px; height: 160px; border-radius: 4px; background: #fff; padding: 6px; }
 
 @media (max-width: 820px) {
@@ -223,6 +251,30 @@
       <li><a href="https://sr-dash.github.io/heliofleet-mcp/">heliofleet-mcp</a>: the same answers as JSON, from Python, a command line or an MCP server</li>
       <li><a href="https://sr-dash.github.io/awesome-heliophysics/">Awesome Heliophysics</a>: a curated list of heliophysics data, software and models</li>
     </ul>
+  </section>
+
+  <section class="agu-card" id="contact-card" aria-labelledby="card-title">
+    <h2 id="card-title">Contact card</h2>
+    <img class="agu-photo" src="media/portrait.jpg" width="120" height="120" alt="Soumyaranjan Dash">
+    <div class="agu-id">
+      <p class="agu-name">Soumyaranjan Dash</p>
+      <p class="agu-role">Brinson Postdoctoral Fellow · National Solar Observatory</p>
+      <a class="agu-mail" href="mailto:sdash@nso.edu">sdash@nso.edu</a>
+      <ul class="agu-social" aria-label="Profiles">
+        <li><a href="https://sr-dash.github.io/" rel="me noopener">Website</a></li>
+        <li><a href="https://www.linkedin.com/in/soumya-theory" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/soumyatheory" rel="me noopener">X</a></li>
+        <li><a href="https://github.com/sr-dash" rel="me noopener">GitHub</a></li>
+        <li><a href="https://orcid.org/0000-0003-0103-6569" rel="me noopener">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=_agi4pMAAAAJ" rel="me noopener">Google Scholar</a></li>
+        <li><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-0103-6569&amp;sort=date%20desc" rel="me noopener">NASA ADS</a></li>
+      </ul>
+      <a class="agu-btn agu-btn-primary" href="contact.vcf" download="Soumyaranjan-Dash.vcf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm.5 1.5v9h11v-9h-11ZM6 5a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 6 5Zm-2.6 6c.4-1.3 1.4-2 2.6-2s2.2.7 2.6 2H3.4ZM10 6h3v1h-3V6Zm0 2h3v1h-3V8Z"/></svg>Save contact</a>
+    </div>
+    <figure class="agu-cardqr">
+      <img src="qr-contact.png" width="168" height="168" loading="lazy" alt="QR code that adds Soumyaranjan Dash to your contacts">
+      <figcaption>Scan to save the contact</figcaption>
+    </figure>
   </section>
 
   <section class="agu-contact" aria-labelledby="contact-title">

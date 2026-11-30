@@ -11,8 +11,11 @@ Live at **https://sr-dash.github.io/agu2026/**. This repository is temporary and
 - `index.html`: the page (no build step; served as is by GitHub Pages).
 - `media/`: the three demo clips (MP4, H.264) with their poster images, and `og.png`, the social preview.
 - `qr.svg`, `qr.png`: QR code for `https://sr-dash.github.io/agu2026/?utm_source=qr`.
+- `contact.vcf`: the contact card (name, NSO, email, website and profiles, with photo; no phone number).
+- `qr-contact.svg`, `qr-contact.png`: a QR code that adds the contact when scanned (a shorter card: name, NSO, email, website, LinkedIn, X).
+- `media/portrait.jpg`: the photo on the contact card.
 - `card.pdf`: a US Letter sheet of ten business cards with cut marks, one 3.5 × 2 in card, and a 4 × 3 in badge insert.
-- `src/`: the sources of `card.pdf` and `og.png`.
+- `src/`: the sources of `card.pdf` and `og.png`, and `make_contact.py`, which writes the contact card and its QR code.
 
 ## Rebuilding
 
@@ -20,6 +23,12 @@ Live at **https://sr-dash.github.io/agu2026/**. This repository is temporary and
 CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$CH" --headless=new --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=card.pdf "file://$PWD/src/card.html"
 "$CH" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --allow-file-access-from-files --screenshot=media/og.png "file://$PWD/src/og.html"
+```
+
+The contact card and its QR code (needs `segno`, `pillow` and `zxing-cpp`; the script checks that the QR code decodes):
+
+```bash
+python3 src/make_contact.py path/to/portrait.png
 ```
 
 Links from the page carry `utm_source=agu2026` and the QR code `utm_source=qr`, so visits from AGU show up in analytics.
