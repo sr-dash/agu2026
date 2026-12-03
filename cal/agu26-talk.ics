@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sr-dash//AGU26//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AGU26 talk SH44A-02
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:agu26-sh44a-02@sr-dash.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261211T003000Z
+DTEND:20261211T004000Z
+SUMMARY:AGU26 talk SH44A-02: Beyond the Line of Sight (Dash & Schad)
+LOCATION:Moscone South\, Room 211\, 747 Howard St\, San Francisco\, CA
+DESCRIPTION:Beyond the Line of Sight: Interpreting DKIST Coronal Polarimetr
+ y with Models and Multiple Viewpoints. Soumyaranjan Dash and Thomas A. Sch
+ ad. Session SH44A\, Advances in Coronal Magnetometry I (16:15-17:45 PT). h
+ ttps://sr-dash.github.io/agu2026/#talk
+URL:https://sr-dash.github.io/agu2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:AGU26 talk SH44A-02: Beyond the Line of Sight (Dash & Schad)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

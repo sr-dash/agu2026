@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sr-dash//AGU26//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AGU26 poster SH51D-2454
+X-WR-TIMEZONE:America/Los_Angeles
+BEGIN:VEVENT
+UID:agu26-sh51d-2454@sr-dash.github.io
+DTSTAMP:20261203T000000Z
+DTSTART:20261211T163000Z
+DTEND:20261211T200000Z
+SUMMARY:AGU26 poster SH51D-2454: When Stokes Signals Trace Different Corona
+ l Structures (Schad & Dash)
+LOCATION:Moscone South Poster Hall (Hall ABC)\, 747 Howard St\, San Francis
+ co\, CA
+DESCRIPTION:When Stokes Signals Trace Different Coronal Structures: Evidenc
+ e from DKIST and Implications for Magnetometry. Thomas A. Schad and Soumya
+ ranjan Dash. Session SH51D\, Advances in Coronal Magnetometry II. https://
+ sr-dash.github.io/agu2026/#poster
+URL:https://sr-dash.github.io/agu2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:AGU26 poster SH51D-2454: When Stokes Signals Trace Different Co
+ ronal Structures (Schad & Dash)
+END:VALARM
+END:VEVENT
+END:VCALENDAR
