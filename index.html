@@ -13,7 +13,7 @@
   </script>
   <title>Soumyaranjan Dash at AGU26: DKIST Coronal Magnetometry</title>
   <meta name="description" content="Talk SH44A-02 and poster SH51D-2454 at AGU26: DKIST Cryo-NIRSP coronal polarimetry with Solar Orbiter and SDO views. Book a meeting, see HelioFleet demos.">
-  <meta name="keywords" content="AGU26, AGU Annual Meeting 2026, SH44A, SH51D, coronal magnetometry, coronal magnetic field, DKIST, Cryo-NIRSP, Fe XIII, spectropolarimetry, Stokes polarimetry, forbidden coronal lines, line-of-sight integration, magnetofrictional model, potential field, Solar Orbiter, PHI, EUI, SDO/AIA, quadrature observations, multi-viewpoint, forward modeling, pyCELP, HelioFleet, HelioField, heliophysics tools, Soumyaranjan Dash, Thomas Schad, National Solar Observatory">
+  <meta name="keywords" content="AGU26, AGU Annual Meeting 2026, SH44A, SH51D, coronal magnetometry, coronal magnetic field, DKIST, Cryo-NIRSP, Fe XIII, spectropolarimetry, Stokes polarimetry, forbidden coronal lines, line-of-sight integration, magnetofrictional model, potential field, Solar Orbiter, PHI, EUI, SDO/AIA, quadrature observations, multi-viewpoint, forward modeling, pyCELP, HelioFleet, HelioField, heliophysics tools, global MHD model, thermodynamic sensitivity, ApJ, arXiv:2612.00196, Soumyaranjan Dash, Thomas Schad, National Solar Observatory">
   <meta name="author" content="Soumyaranjan Dash">
   <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
   <meta name="google-site-verification" content="wNt-P7enH5ZTT0cjYYqXEN9GRrj-0_OcbZSER57FIK4">
@@ -133,7 +133,12 @@
     "@type": "ScheduleAction",
     "name": "Book a meeting at AGU26",
     "target": "https://calendar.app.google/JuhNpd84LTAdTSu6A"
-   }
+   },
+   "citation": [
+    {
+     "@id": "https://doi.org/10.48550/arXiv.2612.00196"
+    }
+   ]
   },
   {
    "@type": "Person",
@@ -222,7 +227,10 @@
     "https://sr-dash.github.io/agu2026/media/og.jpg"
    ],
    "url": "https://sr-dash.github.io/agu2026/#talk",
-   "isAccessibleForFree": false
+   "isAccessibleForFree": false,
+   "subjectOf": {
+    "@id": "https://doi.org/10.48550/arXiv.2612.00196"
+   }
   },
   {
    "@type": "Event",
@@ -322,6 +330,50 @@
    "creator": {
     "@id": "https://sr-dash.github.io/#person"
    }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://doi.org/10.48550/arXiv.2612.00196",
+   "headline": "Thermodynamic Sensitivity of Coronal Forbidden-Line Magnetometry: DKIST/Cryo-NIRSP Spectropolarimetry and Global MHD Modeling",
+   "name": "Thermodynamic Sensitivity of Coronal Forbidden-Line Magnetometry: DKIST/Cryo-NIRSP Spectropolarimetry and Global MHD Modeling",
+   "author": [
+    {
+     "@id": "https://sr-dash.github.io/#person"
+    },
+    {
+     "@type": "Person",
+     "name": "Thomas A. Schad"
+    }
+   ],
+   "datePublished": "2026-11-30",
+   "inLanguage": "en",
+   "url": "https://arxiv.org/abs/2612.00196",
+   "sameAs": [
+    "https://arxiv.org/pdf/2612.00196"
+   ],
+   "identifier": [
+    {
+     "@type": "PropertyValue",
+     "propertyID": "arXiv",
+     "value": "2612.00196"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "DOI",
+     "value": "10.48550/arXiv.2612.00196"
+    }
+   ],
+   "isPartOf": {
+    "@type": "Periodical",
+    "name": "The Astrophysical Journal"
+   },
+   "creativeWorkStatus": "Accepted",
+   "about": [
+    "Coronal magnetometry",
+    "Fe XIII forbidden-line spectropolarimetry",
+    "DKIST/Cryo-NIRSP",
+    "Global MHD modeling"
+   ]
   }
  ]
 }
@@ -440,6 +492,19 @@
     .prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--neg); }
     .item[aria-selected="false"] .prog { width: 0 !important; }
     .note { margin: .8rem 0 0; color: var(--muted); font-size: .95rem; }
+    .paper { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .9rem 1.3rem; align-items: center; margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--pos) 6%, var(--card)); overflow: hidden; transition: box-shadow .25s; }
+    .paper:hover { box-shadow: 0 12px 26px -18px rgba(0,0,0,.4); }
+    .paper .badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--pos); color: var(--bg); font: 700 .95rem/1 var(--font-sans); letter-spacing: .02em; }
+    .paper .kicker { margin-bottom: .25rem; }
+    .paper h3 { margin: 0 0 .25rem; font-size: 1.06rem; line-height: 1.32; font-weight: 650; }
+    .paper h3 a { color: var(--ink); text-decoration: none; }
+    .paper h3 a:hover { color: var(--neg); text-decoration: underline; }
+    .paper p.why { margin: 0; color: var(--muted); font-size: .95rem; }
+    .paper .links { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: flex-end; max-width: 15rem; }
+    .copied { position: absolute; right: 1rem; top: .7rem; padding: .2rem .6rem; border-radius: 999px; background: var(--pos); color: var(--bg); font-size: .82rem; font-weight: 600; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+    .copied.show { opacity: 1; transform: none; }
+    @media (max-width: 900px) { .paper { grid-template-columns: auto minmax(0, 1fr); } .paper .links { grid-column: 1 / -1; justify-content: flex-start; max-width: none; } }
+    @media (max-width: 600px) { .paper { grid-template-columns: 1fr; } .paper .badge { display: none; } }
 
     /* meet */
     .meet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
@@ -557,6 +622,7 @@
             <div class="more" id="talk-more"><div><p>Interpreting the polarized infrared emission of the solar corona is fundamentally complicated by line-of-sight (LOS) integration through an optically thin, highly dynamic plasma. Because forbidden line emission acts as a tightly coupled magnetic and thermodynamic observable, separating the underlying magnetic topology from local density and temperature variations requires constraints far beyond a single perspective. To address this spatial degeneracy, this study introduces a comprehensive diagnostic framework leveraging high-resolution, off-limb spectropolarimetry from the Daniel K. Inouye Solar Telescope (DKIST/Cryo-NIRSP), near co-temporal quadrature observations from Solar Orbiter and the Solar Dynamics Observatory (SDO), and advanced magnetic field modeling. We utilize available magnetograms to extrapolate the coronal magnetic fields where the model parameters are constrained through the multi-view point observations. Additional analysis compares these modeled field lines with Cryo-NIRSP polarimetry and SDO/AIA imaging. Within this highly constrained 3D macroscopic geometry, DKIST/Cryo-NIRSP observations provide vital quantitative diagnostics of the local coronal plasma and magnetic parameters. Ultimately, our analysis highlights a robust framework for contextualizing isolated polarimetric measurements through multi-viewpoint numerical modeling, establishing strict physical constraints on 3D coronal field diagnostics.</p></div></div>
             <div class="acts">
               <button class="btn small toggle" type="button" aria-expanded="false" aria-controls="talk-more">Full abstract <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 5.7 8 10.4l4.8-4.7.9.9L8 12.2 2.3 6.6z"/></svg></button>
+              <a class="btn small" href="#paper" data-paper="talk-card">Related paper</a>
               <details class="addcal"><summary class="btn small">Add to calendar</summary>
                 <ul><li><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AGU26%20talk%20SH44A-02%3A%20Beyond%20the%20Line%20of%20Sight%20%28Dash%20%26%20Schad%29&amp;dates=20261211T003000Z/20261211T004000Z&amp;ctz=America/Los_Angeles&amp;location=Moscone%20South%2C%20Room%20211%2C%20747%20Howard%20St%2C%20San%20Francisco%2C%20CA&amp;details=Beyond%20the%20Line%20of%20Sight%3A%20Interpreting%20DKIST%20Coronal%20Polarimetry%20with%20Models%20and%20Multiple%20Viewpoints.%20Session%20SH44A%2C%20Advances%20in%20Coronal%20Magnetometry%20I.%20https%3A//sr-dash.github.io/agu2026/%23talk" target="_blank" rel="noopener">Google</a></li> <li><a href="https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=AGU26%20talk%20SH44A-02%3A%20Beyond%20the%20Line%20of%20Sight%20%28Dash%20%26%20Schad%29&amp;startdt=2026-12-11T00%3A30%3A00Z&amp;enddt=2026-12-11T00%3A40%3A00Z&amp;location=Moscone%20South%2C%20Room%20211%2C%20747%20Howard%20St%2C%20San%20Francisco%2C%20CA&amp;body=Beyond%20the%20Line%20of%20Sight%3A%20Interpreting%20DKIST%20Coronal%20Polarimetry%20with%20Models%20and%20Multiple%20Viewpoints.%20Session%20SH44A%2C%20Advances%20in%20Coronal%20Magnetometry%20I.%20https%3A//sr-dash.github.io/agu2026/%23talk" target="_blank" rel="noopener">Outlook</a></li> <li><a href="cal/agu26-talk.ics" download>Apple / .ics</a></li></ul>
               </details>
@@ -608,6 +674,21 @@
           </ul>
         </div>
         <p class="note rv">Work in progress; the full comparison is in the talk.</p>
+        <article class="paper rv" id="paper" aria-labelledby="paper-title">
+          <span class="badge" aria-hidden="true">ApJ</span>
+          <div>
+            <p class="kicker">Related paper · accepted in ApJ · arXiv:2612.00196</p>
+            <h3 id="paper-title"><a href="https://arxiv.org/abs/2612.00196" data-paper="title">Thermodynamic Sensitivity of Coronal Forbidden-Line Magnetometry: DKIST/Cryo-NIRSP Spectropolarimetry and Global MHD Modeling</a></h3>
+            <p class="why"><strong>Dash &amp; Schad (2026).</strong> Cryo-NIRSP Fe XIII observations against a global MHD model: changing only the density and temperature, with the field fixed, can flip the inferred polarity by reweighting emission along the line of sight. The same weighting is in the second clip above.</p>
+          </div>
+          <div class="links">
+            <a class="btn primary small" href="https://arxiv.org/abs/2612.00196" data-paper="abstract">arXiv abstract</a>
+            <a class="btn small" href="https://arxiv.org/pdf/2612.00196" data-paper="pdf">PDF</a>
+            <a class="btn small" href="https://doi.org/10.48550/arXiv.2612.00196" data-paper="doi">DOI</a>
+            <button class="btn small" type="button" id="cite-btn">Copy BibTeX</button>
+          </div>
+          <span class="copied" id="cite-ok" role="status">BibTeX copied</span>
+        </article>
       </div>
     </section>
 
@@ -766,6 +847,17 @@
       else if (el.closest('.item') && el.tagName === 'A') track('open_tool', { demo: item, link_url: href });
       else if (href.startsWith('mailto:')) track('contact_email', { location: where });
       else if (el.closest('.social')) track('open_profile', { profile: el.textContent.trim() });
+      else if (el.matches('[data-paper]')) track('open_paper', { link: el.dataset.paper });
+    });
+
+    // copy the paper's BibTeX
+    const BIB = "@ARTICLE{Dash2026ApJ,\n  author        = {{Dash}, Soumyaranjan and {Schad}, Thomas A.},\n  title         = \"{Thermodynamic Sensitivity of Coronal Forbidden-Line Magnetometry: DKIST/Cryo-NIRSP Spectropolarimetry and Global MHD Modeling}\",\n  journal       = {arXiv e-prints},\n  year          = 2026,\n  eprint        = {2612.00196},\n  archivePrefix = {arXiv},\n  primaryClass  = {astro-ph.SR},\n  doi           = {10.48550/arXiv.2612.00196},\n  note          = {Accepted for publication in ApJ}\n}";
+    const cite = document.getElementById('cite-btn'), ok = document.getElementById('cite-ok');
+    cite.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(BIB); }
+      catch (e) { const t = document.createElement('textarea'); t.value = BIB; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+      ok.classList.add('show'); setTimeout(() => ok.classList.remove('show'), 1800);
+      track('copy_citation', { paper: 'arXiv:2612.00196' });
     });
 
     // scroll reveal
